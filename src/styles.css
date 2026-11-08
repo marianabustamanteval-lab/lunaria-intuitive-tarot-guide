@@ -1,42 +1,30 @@
 /*
  * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
- * - Keep every @import in this top block, above @theme and the rest of the file. Install an
- *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
- *   build resolves @import from the filesystem. Load those with a <link> in the head() of
- *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ * Keep every @import in this top block. Remote fonts load via <link> in __root.tsx.
  */
 @import "tailwindcss" source(none);
 @source "../src";
+@source "../node_modules/streamdown/dist/*.js";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Design system definition.
- *
- * The design lives in this file: oklch color tokens on the shadcn variables
- * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
- * new tokens as needed, font tokens, and custom styles and animations.
- *
- * The @theme inline block maps CSS custom properties to Tailwind utility
- * classes (e.g. --color-primary -> bg-primary, text-primary).
- *
- * The :root and .dark blocks define the actual color values using oklch.
- * All colors MUST use oklch format.
- *
- * To add a new semantic color:
- * 1. Add the variable to :root (light value) and .dark (dark value)
- * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ * LUNARIA design system — celestial, nocturnal, premium.
+ * Deep black-violet canvas, night-blue and plum auroras, lavender + silver highlights.
  */
 
 @theme inline {
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Cormorant Garamond", ui-serif, Georgia, serif;
+
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
+  --radius-3xl: calc(var(--radius) + 14px);
+  --radius-4xl: calc(var(--radius) + 22px);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -70,77 +58,88 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-lavender: var(--lavender);
+  --color-silver: var(--silver);
+  --color-night: var(--night);
+  --color-plum: var(--plum);
+  --color-glass: var(--glass);
+  --color-glass-strong: var(--glass-strong);
+  --color-user-bubble: var(--user-bubble);
+  --color-user-bubble-foreground: var(--user-bubble-foreground);
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
-}
+  --radius: 1rem;
 
-.dark {
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --background: oklch(0.115 0.022 288);
+  --foreground: oklch(0.965 0.008 295);
+  --card: oklch(0.165 0.03 288);
+  --card-foreground: oklch(0.965 0.008 295);
+  --popover: oklch(0.17 0.03 288);
+  --popover-foreground: oklch(0.965 0.008 295);
+  --primary: oklch(0.84 0.095 300);
+  --primary-foreground: oklch(0.17 0.05 292);
+  --secondary: oklch(0.225 0.04 288);
+  --secondary-foreground: oklch(0.94 0.012 295);
+  --muted: oklch(0.2 0.03 288);
+  --muted-foreground: oklch(0.72 0.03 292);
+  --accent: oklch(0.27 0.07 278);
+  --accent-foreground: oklch(0.96 0.01 295);
+  --destructive: oklch(0.66 0.19 18);
+  --destructive-foreground: oklch(0.98 0 0);
   --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.84 0.095 300 / 60%);
+  --chart-1: oklch(0.84 0.095 300);
+  --chart-2: oklch(0.7 0.12 270);
+  --chart-3: oklch(0.86 0.01 270);
+  --chart-4: oklch(0.6 0.15 310);
+  --chart-5: oklch(0.78 0.08 240);
+  --sidebar: oklch(0.14 0.025 288);
+  --sidebar-foreground: oklch(0.965 0.008 295);
+  --sidebar-primary: oklch(0.84 0.095 300);
+  --sidebar-primary-foreground: oklch(0.17 0.05 292);
+  --sidebar-accent: oklch(0.225 0.04 288);
+  --sidebar-accent-foreground: oklch(0.96 0.01 295);
   --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+  --sidebar-ring: oklch(0.84 0.095 300 / 60%);
+
+  /* LUNARIA tokens */
+  --lavender: oklch(0.84 0.095 300);
+  --silver: oklch(0.9 0.012 275);
+  --night: oklch(0.22 0.07 268);
+  --plum: oklch(0.34 0.13 302);
+  --glass: oklch(1 0 0 / 5%);
+  --glass-strong: oklch(1 0 0 / 9%);
+  --user-bubble: oklch(0.9 0.05 300);
+  --user-bubble-foreground: oklch(0.16 0.04 292);
+
+  --gradient-text: linear-gradient(
+    120deg,
+    oklch(0.98 0.005 280) 0%,
+    oklch(0.88 0.06 300) 45%,
+    oklch(0.78 0.1 275) 100%
+  );
+  --gradient-iridescent: linear-gradient(
+    115deg,
+    oklch(0.9 0.06 320) 0%,
+    oklch(0.84 0.1 290) 30%,
+    oklch(0.8 0.1 250) 60%,
+    oklch(0.92 0.04 200) 100%
+  );
+  --gradient-aurora:
+    radial-gradient(60% 50% at 20% 0%, oklch(0.34 0.13 302 / 55%) 0%, transparent 70%),
+    radial-gradient(55% 45% at 90% 10%, oklch(0.3 0.1 265 / 55%) 0%, transparent 70%),
+    radial-gradient(70% 60% at 50% 110%, oklch(0.28 0.1 290 / 45%) 0%, transparent 70%);
+  --gradient-card: linear-gradient(
+    160deg,
+    oklch(0.24 0.06 295 / 70%) 0%,
+    oklch(0.16 0.04 280 / 70%) 100%
+  );
+  --gradient-primary: linear-gradient(135deg, oklch(0.9 0.06 310), oklch(0.8 0.1 280));
+  --shadow-glow: 0 0 0 1px oklch(1 0 0 / 6%), 0 20px 60px -20px oklch(0.6 0.16 300 / 45%);
+  --shadow-soft: 0 10px 40px -15px oklch(0 0 0 / 70%);
 }
 
 @layer base {
@@ -148,8 +147,277 @@
     border-color: var(--color-border);
   }
 
+  html {
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "ss01", "cv11";
   }
+
+  ::selection {
+    background: oklch(0.84 0.095 300 / 35%);
+  }
+}
+
+/* Typography */
+@utility text-gradient {
+  background-image: var(--gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility text-iridescent {
+  background-image: var(--gradient-iridescent);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer-x 8s ease-in-out infinite alternate;
+}
+
+@utility display-title {
+  font-family: var(--font-sans);
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+}
+
+@utility serif-accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+@utility eyebrow {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-muted-foreground);
+}
+
+/* Surfaces */
+@utility glass {
+  background-color: var(--glass);
+  border: 1px solid oklch(1 0 0 / 9%);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+}
+
+@utility glass-strong {
+  background-color: oklch(0.16 0.03 288 / 72%);
+  border: 1px solid oklch(1 0 0 / 11%);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+}
+
+@utility surface-card {
+  background-image: var(--gradient-card);
+  border: 1px solid oklch(1 0 0 / 8%);
+  box-shadow: var(--shadow-soft);
+}
+
+@utility bg-aurora {
+  background-image: var(--gradient-aurora);
+}
+
+@utility bg-gradient-primary {
+  background-image: var(--gradient-primary);
+}
+
+@utility shadow-glow {
+  box-shadow: var(--shadow-glow);
+}
+
+@utility hairline-top {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(180deg, oklch(1 0 0 / 22%), oklch(1 0 0 / 0%) 40%);
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
+
+@utility starfield {
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, oklch(1 0 0 / 70%) 50%, transparent 51%),
+    radial-gradient(1px 1px at 72% 12%, oklch(1 0 0 / 55%) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 40% 66%, oklch(0.9 0.05 300 / 60%) 50%, transparent 51%),
+    radial-gradient(1px 1px at 86% 54%, oklch(1 0 0 / 45%) 50%, transparent 51%),
+    radial-gradient(1px 1px at 22% 82%, oklch(1 0 0 / 40%) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 58% 34%, oklch(0.9 0.04 260 / 55%) 50%, transparent 51%),
+    radial-gradient(1px 1px at 94% 88%, oklch(1 0 0 / 40%) 50%, transparent 51%),
+    radial-gradient(1px 1px at 6% 48%, oklch(1 0 0 / 35%) 50%, transparent 51%);
+  background-size: 420px 420px;
+}
+
+/* 3D for tarot card flips */
+@utility perspective {
+  perspective: 1200px;
+}
+@utility preserve-3d {
+  transform-style: preserve-3d;
+}
+@utility backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+@utility rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility animate-float {
+  animation: float 7s ease-in-out infinite;
+}
+@utility animate-twinkle {
+  animation: twinkle 4s ease-in-out infinite;
+}
+@utility animate-rise {
+  animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@utility animate-shuffle {
+  animation: shuffle 0.9s ease-in-out;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+@keyframes shimmer-x {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+@keyframes shuffle {
+  0% {
+    transform: translateX(0) rotate(0);
+  }
+  25% {
+    transform: translateX(-18px) rotate(-6deg);
+  }
+  50% {
+    transform: translateX(18px) rotate(6deg);
+  }
+  75% {
+    transform: translateX(-8px) rotate(-2deg);
+  }
+  100% {
+    transform: translateX(0) rotate(0);
+  }
+}
+
+/* Streamed markdown inside chat & articles */
+.lunaria-prose {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--color-foreground);
+}
+.lunaria-prose h1,
+.lunaria-prose h2,
+.lunaria-prose h3 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-top: 1.4em;
+  margin-bottom: 0.5em;
+}
+.lunaria-prose h2 {
+  font-size: 1.2rem;
+}
+.lunaria-prose h3 {
+  font-size: 1.05rem;
+}
+.lunaria-prose p {
+  margin: 0.6em 0;
+}
+.lunaria-prose ul,
+.lunaria-prose ol {
+  margin: 0.6em 0;
+  padding-left: 1.3em;
+}
+.lunaria-prose ul {
+  list-style: disc;
+}
+.lunaria-prose ol {
+  list-style: decimal;
+}
+.lunaria-prose li {
+  margin: 0.25em 0;
+}
+.lunaria-prose li::marker {
+  color: var(--color-lavender);
+}
+.lunaria-prose strong {
+  color: var(--color-silver);
+  font-weight: 600;
+}
+.lunaria-prose em {
+  font-family: var(--font-serif);
+  font-size: 1.08em;
+}
+.lunaria-prose blockquote {
+  border-left: 2px solid var(--color-lavender);
+  padding-left: 1em;
+  color: var(--color-muted-foreground);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.08em;
+}
+.lunaria-prose a {
+  color: var(--color-lavender);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
