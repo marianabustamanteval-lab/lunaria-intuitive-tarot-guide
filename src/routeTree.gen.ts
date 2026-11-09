@@ -14,6 +14,9 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedInicioRouteImport } from './routes/_authenticated/inicio'
+import { Route as AuthenticatedLunaRouteImport } from './routes/_authenticated/luna'
+import { Route as AuthenticatedSuenosRouteImport } from './routes/_authenticated/suenos'
+import { Route as AuthenticatedTarotRouteImport } from './routes/_authenticated/tarot'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as AuthenticatedChatIndexRouteImport } from './routes/_authenticated/chat.index'
 import { Route as AuthenticatedChatThreadIdRouteImport } from './routes/_authenticated/chat.$threadId'
@@ -42,6 +45,21 @@ const AuthenticatedInicioRoute = AuthenticatedInicioRouteImport.update({
   path: '/inicio',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedLunaRoute = AuthenticatedLunaRouteImport.update({
+  id: '/luna',
+  path: '/luna',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedSuenosRoute = AuthenticatedSuenosRouteImport.update({
+  id: '/suenos',
+  path: '/suenos',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedTarotRoute = AuthenticatedTarotRouteImport.update({
+  id: '/tarot',
+  path: '/tarot',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const ApiChatRoute = ApiChatRouteImport.update({
   id: '/api/chat',
   path: '/api/chat',
@@ -64,6 +82,9 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
   '/inicio': typeof AuthenticatedInicioRoute
+  '/luna': typeof AuthenticatedLunaRoute
+  '/suenos': typeof AuthenticatedSuenosRoute
+  '/tarot': typeof AuthenticatedTarotRoute
   '/api/chat': typeof ApiChatRoute
   '/chat/$threadId': typeof AuthenticatedChatThreadIdRoute
   '/chat/': typeof AuthenticatedChatIndexRoute
@@ -73,6 +94,9 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
   '/inicio': typeof AuthenticatedInicioRoute
+  '/luna': typeof AuthenticatedLunaRoute
+  '/suenos': typeof AuthenticatedSuenosRoute
+  '/tarot': typeof AuthenticatedTarotRoute
   '/api/chat': typeof ApiChatRoute
   '/chat/$threadId': typeof AuthenticatedChatThreadIdRoute
   '/chat': typeof AuthenticatedChatIndexRoute
@@ -84,6 +108,9 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/inicio': typeof AuthenticatedInicioRoute
+  '/_authenticated/luna': typeof AuthenticatedLunaRoute
+  '/_authenticated/suenos': typeof AuthenticatedSuenosRoute
+  '/_authenticated/tarot': typeof AuthenticatedTarotRoute
   '/api/chat': typeof ApiChatRoute
   '/_authenticated/chat/$threadId': typeof AuthenticatedChatThreadIdRoute
   '/_authenticated/chat/': typeof AuthenticatedChatIndexRoute
@@ -95,6 +122,9 @@ export interface FileRouteTypes {
     | '/auth'
     | '/reset-password'
     | '/inicio'
+    | '/luna'
+    | '/suenos'
+    | '/tarot'
     | '/api/chat'
     | '/chat/$threadId'
     | '/chat/'
@@ -104,6 +134,9 @@ export interface FileRouteTypes {
     | '/auth'
     | '/reset-password'
     | '/inicio'
+    | '/luna'
+    | '/suenos'
+    | '/tarot'
     | '/api/chat'
     | '/chat/$threadId'
     | '/chat'
@@ -114,6 +147,9 @@ export interface FileRouteTypes {
     | '/auth'
     | '/reset-password'
     | '/_authenticated/inicio'
+    | '/_authenticated/luna'
+    | '/_authenticated/suenos'
+    | '/_authenticated/tarot'
     | '/api/chat'
     | '/_authenticated/chat/$threadId'
     | '/_authenticated/chat/'
@@ -164,6 +200,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedInicioRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/luna': {
+      id: '/_authenticated/luna'
+      path: '/luna'
+      fullPath: '/luna'
+      preLoaderRoute: typeof AuthenticatedLunaRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/suenos': {
+      id: '/_authenticated/suenos'
+      path: '/suenos'
+      fullPath: '/suenos'
+      preLoaderRoute: typeof AuthenticatedSuenosRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/tarot': {
+      id: '/_authenticated/tarot'
+      path: '/tarot'
+      fullPath: '/tarot'
+      preLoaderRoute: typeof AuthenticatedTarotRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/api/chat': {
       id: '/api/chat'
       path: '/api/chat'
@@ -190,12 +247,18 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedInicioRoute: typeof AuthenticatedInicioRoute
+  AuthenticatedLunaRoute: typeof AuthenticatedLunaRoute
+  AuthenticatedSuenosRoute: typeof AuthenticatedSuenosRoute
+  AuthenticatedTarotRoute: typeof AuthenticatedTarotRoute
   AuthenticatedChatThreadIdRoute: typeof AuthenticatedChatThreadIdRoute
   AuthenticatedChatIndexRoute: typeof AuthenticatedChatIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedInicioRoute: AuthenticatedInicioRoute,
+  AuthenticatedLunaRoute: AuthenticatedLunaRoute,
+  AuthenticatedSuenosRoute: AuthenticatedSuenosRoute,
+  AuthenticatedTarotRoute: AuthenticatedTarotRoute,
   AuthenticatedChatThreadIdRoute: AuthenticatedChatThreadIdRoute,
   AuthenticatedChatIndexRoute: AuthenticatedChatIndexRoute,
 }
