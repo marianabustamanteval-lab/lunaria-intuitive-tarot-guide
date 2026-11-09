@@ -10,7 +10,7 @@ import { PageShell } from "@/components/lunaria/PageShell";
 import { FlipCard } from "@/components/lunaria/TarotCardView";
 import { useStartChat } from "@/hooks/use-start-chat";
 import { CRYSTALS, DAILY_QUESTIONS, greetingFor, localISODate, pickDaily } from "@/lib/daily";
-import { getMode } from "@/lib/modes";
+import { getMode, isModeId } from "@/lib/modes";
 import { PHASES, getMoonPhase } from "@/lib/moon";
 import { profileQuery, threadsQuery } from "@/lib/queries";
 import { cardForSeed } from "@/lib/tarot";
@@ -60,7 +60,7 @@ function Home() {
   function onAsk(e: FormEvent) {
     e.preventDefault();
     if (!draft.trim()) return;
-    start((profile?.preferred_mode as never) ?? "amiga", draft);
+    start(isModeId(profile?.preferred_mode) ? profile.preferred_mode : "amiga", draft);
   }
 
   return (
