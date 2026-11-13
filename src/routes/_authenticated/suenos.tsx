@@ -73,7 +73,10 @@ function DreamsPage() {
 
   async function remove(id: string) {
     const { error } = await supabase.from("journal_entries").delete().eq("id", id);
-    if (error) return toast.error("No se pudo borrar.");
+    if (error) {
+      toast.error("No se pudo borrar.");
+      return;
+    }
     queryClient.invalidateQueries({ queryKey: ["journal", "sueno"] });
   }
 

@@ -5,8 +5,8 @@ import { ChatWindow } from "@/components/lunaria/ChatWindow";
 import { messagesQuery, threadQuery } from "@/lib/queries";
 
 export const Route = createFileRoute("/_authenticated/chat/$threadId")({
-  validateSearch: (search: Record<string, unknown>): { q?: string } => ({
-    q: typeof search.q === "string" && search.q.trim() ? search.q : undefined,
+  validateSearch: (search: Record<string, unknown>): { q?: string | undefined } => ({
+    q: typeof search["q"] === "string" && search["q"].trim() ? search["q"] : undefined,
   }),
   head: () => ({
     meta: [

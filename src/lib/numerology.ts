@@ -38,7 +38,7 @@ function normalizeName(name: string): string[] {
 }
 
 function sumLetters(letters: string[]): number {
-  return letters.reduce((a, c) => a + LETTER_VALUES[c], 0);
+  return letters.reduce((a, c) => a + (LETTER_VALUES[c] ?? 0), 0);
 }
 
 /** Expression / destiny number (Pythagorean, all letters). */

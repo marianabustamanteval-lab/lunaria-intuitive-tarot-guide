@@ -13,11 +13,16 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as AuthenticatedExplorarRouteImport } from './routes/_authenticated/explorar'
+import { Route as AuthenticatedFavoritosRouteImport } from './routes/_authenticated/favoritos'
 import { Route as AuthenticatedInicioRouteImport } from './routes/_authenticated/inicio'
 import { Route as AuthenticatedLunaRouteImport } from './routes/_authenticated/luna'
+import { Route as AuthenticatedManifestacionRouteImport } from './routes/_authenticated/manifestacion'
 import { Route as AuthenticatedSuenosRouteImport } from './routes/_authenticated/suenos'
 import { Route as AuthenticatedTarotRouteImport } from './routes/_authenticated/tarot'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
+import { Route as AuthenticatedBibliotecaIndexRouteImport } from './routes/_authenticated/biblioteca.index'
+import { Route as AuthenticatedBibliotecaSlugRouteImport } from './routes/_authenticated/biblioteca.$slug'
 import { Route as AuthenticatedChatIndexRouteImport } from './routes/_authenticated/chat.index'
 import { Route as AuthenticatedChatThreadIdRouteImport } from './routes/_authenticated/chat.$threadId'
 
@@ -40,6 +45,16 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
   path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedExplorarRoute = AuthenticatedExplorarRouteImport.update({
+  id: '/explorar',
+  path: '/explorar',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedFavoritosRoute = AuthenticatedFavoritosRouteImport.update({
+  id: '/favoritos',
+  path: '/favoritos',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedInicioRoute = AuthenticatedInicioRouteImport.update({
   id: '/inicio',
   path: '/inicio',
@@ -50,6 +65,12 @@ const AuthenticatedLunaRoute = AuthenticatedLunaRouteImport.update({
   path: '/luna',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedManifestacionRoute =
+  AuthenticatedManifestacionRouteImport.update({
+    id: '/manifestacion',
+    path: '/manifestacion',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedSuenosRoute = AuthenticatedSuenosRouteImport.update({
   id: '/suenos',
   path: '/suenos',
@@ -65,6 +86,18 @@ const ApiChatRoute = ApiChatRouteImport.update({
   path: '/api/chat',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedBibliotecaIndexRoute =
+  AuthenticatedBibliotecaIndexRouteImport.update({
+    id: '/biblioteca/',
+    path: '/biblioteca/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedBibliotecaSlugRoute =
+  AuthenticatedBibliotecaSlugRouteImport.update({
+    id: '/biblioteca/$slug',
+    path: '/biblioteca/$slug',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedChatIndexRoute = AuthenticatedChatIndexRouteImport.update({
   id: '/chat/',
   path: '/chat/',
@@ -81,24 +114,34 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/explorar': typeof AuthenticatedExplorarRoute
+  '/favoritos': typeof AuthenticatedFavoritosRoute
   '/inicio': typeof AuthenticatedInicioRoute
   '/luna': typeof AuthenticatedLunaRoute
+  '/manifestacion': typeof AuthenticatedManifestacionRoute
   '/suenos': typeof AuthenticatedSuenosRoute
   '/tarot': typeof AuthenticatedTarotRoute
   '/api/chat': typeof ApiChatRoute
+  '/biblioteca/$slug': typeof AuthenticatedBibliotecaSlugRoute
   '/chat/$threadId': typeof AuthenticatedChatThreadIdRoute
+  '/biblioteca/': typeof AuthenticatedBibliotecaIndexRoute
   '/chat/': typeof AuthenticatedChatIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/explorar': typeof AuthenticatedExplorarRoute
+  '/favoritos': typeof AuthenticatedFavoritosRoute
   '/inicio': typeof AuthenticatedInicioRoute
   '/luna': typeof AuthenticatedLunaRoute
+  '/manifestacion': typeof AuthenticatedManifestacionRoute
   '/suenos': typeof AuthenticatedSuenosRoute
   '/tarot': typeof AuthenticatedTarotRoute
   '/api/chat': typeof ApiChatRoute
+  '/biblioteca/$slug': typeof AuthenticatedBibliotecaSlugRoute
   '/chat/$threadId': typeof AuthenticatedChatThreadIdRoute
+  '/biblioteca': typeof AuthenticatedBibliotecaIndexRoute
   '/chat': typeof AuthenticatedChatIndexRoute
 }
 export interface FileRoutesById {
@@ -107,12 +150,17 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/_authenticated/explorar': typeof AuthenticatedExplorarRoute
+  '/_authenticated/favoritos': typeof AuthenticatedFavoritosRoute
   '/_authenticated/inicio': typeof AuthenticatedInicioRoute
   '/_authenticated/luna': typeof AuthenticatedLunaRoute
+  '/_authenticated/manifestacion': typeof AuthenticatedManifestacionRoute
   '/_authenticated/suenos': typeof AuthenticatedSuenosRoute
   '/_authenticated/tarot': typeof AuthenticatedTarotRoute
   '/api/chat': typeof ApiChatRoute
+  '/_authenticated/biblioteca/$slug': typeof AuthenticatedBibliotecaSlugRoute
   '/_authenticated/chat/$threadId': typeof AuthenticatedChatThreadIdRoute
+  '/_authenticated/biblioteca/': typeof AuthenticatedBibliotecaIndexRoute
   '/_authenticated/chat/': typeof AuthenticatedChatIndexRoute
 }
 export interface FileRouteTypes {
@@ -121,24 +169,34 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/reset-password'
+    | '/explorar'
+    | '/favoritos'
     | '/inicio'
     | '/luna'
+    | '/manifestacion'
     | '/suenos'
     | '/tarot'
     | '/api/chat'
+    | '/biblioteca/$slug'
     | '/chat/$threadId'
+    | '/biblioteca/'
     | '/chat/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/auth'
     | '/reset-password'
+    | '/explorar'
+    | '/favoritos'
     | '/inicio'
     | '/luna'
+    | '/manifestacion'
     | '/suenos'
     | '/tarot'
     | '/api/chat'
+    | '/biblioteca/$slug'
     | '/chat/$threadId'
+    | '/biblioteca'
     | '/chat'
   id:
     | '__root__'
@@ -146,12 +204,17 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/auth'
     | '/reset-password'
+    | '/_authenticated/explorar'
+    | '/_authenticated/favoritos'
     | '/_authenticated/inicio'
     | '/_authenticated/luna'
+    | '/_authenticated/manifestacion'
     | '/_authenticated/suenos'
     | '/_authenticated/tarot'
     | '/api/chat'
+    | '/_authenticated/biblioteca/$slug'
     | '/_authenticated/chat/$threadId'
+    | '/_authenticated/biblioteca/'
     | '/_authenticated/chat/'
   fileRoutesById: FileRoutesById
 }
@@ -193,6 +256,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/explorar': {
+      id: '/_authenticated/explorar'
+      path: '/explorar'
+      fullPath: '/explorar'
+      preLoaderRoute: typeof AuthenticatedExplorarRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/favoritos': {
+      id: '/_authenticated/favoritos'
+      path: '/favoritos'
+      fullPath: '/favoritos'
+      preLoaderRoute: typeof AuthenticatedFavoritosRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/inicio': {
       id: '/_authenticated/inicio'
       path: '/inicio'
@@ -205,6 +282,13 @@ declare module '@tanstack/react-router' {
       path: '/luna'
       fullPath: '/luna'
       preLoaderRoute: typeof AuthenticatedLunaRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/manifestacion': {
+      id: '/_authenticated/manifestacion'
+      path: '/manifestacion'
+      fullPath: '/manifestacion'
+      preLoaderRoute: typeof AuthenticatedManifestacionRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/suenos': {
@@ -228,6 +312,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiChatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/biblioteca/': {
+      id: '/_authenticated/biblioteca/'
+      path: '/biblioteca'
+      fullPath: '/biblioteca/'
+      preLoaderRoute: typeof AuthenticatedBibliotecaIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/biblioteca/$slug': {
+      id: '/_authenticated/biblioteca/$slug'
+      path: '/biblioteca/$slug'
+      fullPath: '/biblioteca/$slug'
+      preLoaderRoute: typeof AuthenticatedBibliotecaSlugRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/chat/': {
       id: '/_authenticated/chat/'
       path: '/chat'
@@ -246,20 +344,30 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedExplorarRoute: typeof AuthenticatedExplorarRoute
+  AuthenticatedFavoritosRoute: typeof AuthenticatedFavoritosRoute
   AuthenticatedInicioRoute: typeof AuthenticatedInicioRoute
   AuthenticatedLunaRoute: typeof AuthenticatedLunaRoute
+  AuthenticatedManifestacionRoute: typeof AuthenticatedManifestacionRoute
   AuthenticatedSuenosRoute: typeof AuthenticatedSuenosRoute
   AuthenticatedTarotRoute: typeof AuthenticatedTarotRoute
+  AuthenticatedBibliotecaSlugRoute: typeof AuthenticatedBibliotecaSlugRoute
   AuthenticatedChatThreadIdRoute: typeof AuthenticatedChatThreadIdRoute
+  AuthenticatedBibliotecaIndexRoute: typeof AuthenticatedBibliotecaIndexRoute
   AuthenticatedChatIndexRoute: typeof AuthenticatedChatIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedExplorarRoute: AuthenticatedExplorarRoute,
+  AuthenticatedFavoritosRoute: AuthenticatedFavoritosRoute,
   AuthenticatedInicioRoute: AuthenticatedInicioRoute,
   AuthenticatedLunaRoute: AuthenticatedLunaRoute,
+  AuthenticatedManifestacionRoute: AuthenticatedManifestacionRoute,
   AuthenticatedSuenosRoute: AuthenticatedSuenosRoute,
   AuthenticatedTarotRoute: AuthenticatedTarotRoute,
+  AuthenticatedBibliotecaSlugRoute: AuthenticatedBibliotecaSlugRoute,
   AuthenticatedChatThreadIdRoute: AuthenticatedChatThreadIdRoute,
+  AuthenticatedBibliotecaIndexRoute: AuthenticatedBibliotecaIndexRoute,
   AuthenticatedChatIndexRoute: AuthenticatedChatIndexRoute,
 }
 

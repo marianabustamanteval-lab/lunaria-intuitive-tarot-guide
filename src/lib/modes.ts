@@ -79,7 +79,7 @@ export const MODES: LunariaMode[] = [
 ];
 
 export function getMode(id: string | null | undefined): LunariaMode {
-  return MODES.find((m) => m.id === id) ?? MODES[0];
+  return MODES.find((m) => m.id === id) ?? MODES[0]!;
 }
 
 export function isModeId(id: unknown): id is ModeId {

@@ -34,7 +34,7 @@ type Phase = "setup" | "shuffling" | "reading";
 
 function TarotPage() {
   const queryClient = useQueryClient();
-  const [spreadId, setSpreadId] = useState(SPREADS[1].id);
+  const [spreadId, setSpreadId] = useState(SPREADS[1]?.id ?? "tres");
   const [topic, setTopic] = useState<(typeof TOPICS)[number]>("General");
   const [question, setQuestion] = useState("");
   const [phase, setPhase] = useState<Phase>("setup");
@@ -44,7 +44,7 @@ function TarotPage() {
   const [filter, setFilter] = useState<"todos" | "mayor" | keyof typeof SUITS>("todos");
   const [selected, setSelected] = useState<TarotCard | null>(null);
 
-  const spread = SPREADS.find((s) => s.id === spreadId) ?? SPREADS[0];
+  const spread = SPREADS.find((s) => s.id === spreadId) ?? SPREADS[0]!;
   const allRevealed = revealed.length > 0 && revealed.every(Boolean);
 
   function shuffle() {
@@ -200,7 +200,7 @@ function TarotPage() {
                 <FlipCard
                   card={c}
                   reversed={c.isReversed}
-                  revealed={revealed[i]}
+                  revealed={revealed[i] ?? false}
                   onReveal={() => setRevealed((r) => r.map((v, j) => (j === i ? true : v)))}
                 />
                 <span className="text-center text-[11px] font-medium text-muted-foreground">{c.position}</span>

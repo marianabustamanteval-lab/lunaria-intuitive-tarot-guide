@@ -1,3 +1,5 @@
+import type { ModeId } from "./modes";
+
 export type LibraryCategory =
   | "manifestacion"
   | "tarot"
@@ -579,4 +581,17 @@ Escribe tres situaciones donde dijiste sí queriendo decir no. Para cada una, re
 
 export function getArticle(slug: string): Article | undefined {
   return ARTICLES.find((a) => a.slug === slug);
+}
+
+
+/** Which LUNARIA mode is the best guide for each library category. */
+export function modeForCategory(category: LibraryCategory): ModeId {
+  if (category === "manifestacion") return "manifestadora";
+  if (category === "tarot") return "tarotista";
+  if (category === "intuicion") return "guia";
+  return "maestra";
+}
+
+export function categoryName(category: LibraryCategory): string {
+  return CATEGORIES.find((c) => c.id === category)?.name ?? category;
 }

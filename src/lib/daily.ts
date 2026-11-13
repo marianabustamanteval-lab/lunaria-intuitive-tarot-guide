@@ -55,7 +55,7 @@ export function daySeed(date = new Date()): number {
 
 export function pickDaily<T>(list: T[], date = new Date(), offset = 0): T {
   const seed = daySeed(date) + offset;
-  return list[((seed % list.length) + list.length) % list.length];
+  return list[((seed % list.length) + list.length) % list.length]!;
 }
 
 export function greetingFor(date = new Date()): string {

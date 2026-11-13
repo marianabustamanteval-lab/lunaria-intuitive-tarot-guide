@@ -37,7 +37,7 @@ export function sunSignFor(isoDate: string): ZodiacSign | null {
   const value = month * 100 + day;
   // Walk signs sorted by start date; capricorn wraps the year end.
   const sorted = [...SIGNS].sort((a, b) => a.start[0] * 100 + a.start[1] - (b.start[0] * 100 + b.start[1]));
-  let result = sorted[sorted.length - 1]; // capricornio for early January
+  let result: ZodiacSign | null = sorted[sorted.length - 1] ?? null; // capricornio for early January
   for (const s of sorted) {
     if (value >= s.start[0] * 100 + s.start[1]) result = s;
   }

@@ -5,7 +5,7 @@ export interface TarotCard {
   id: string;
   name: string;
   arcana: Arcana;
-  suit?: Suit;
+  suit?: Suit | undefined;
   number: number;
   numeral: string;
   glyph: string;
@@ -16,7 +16,7 @@ export interface TarotCard {
 
 export interface DrawnCard extends TarotCard {
   isReversed: boolean;
-  position?: string;
+  position?: string | undefined;
 }
 
 const MAJORS: Array<[string, string, string, string, string]> = [
@@ -131,7 +131,7 @@ function buildDeck(): TarotCard[] {
     name,
     arcana: "mayor",
     number: i,
-    numeral: ROMAN[i],
+    numeral: ROMAN[i] ?? String(i),
     glyph,
     keywords,
     upright,
@@ -144,7 +144,7 @@ function buildDeck(): TarotCard[] {
       arcana: "menor" as const,
       suit,
       number: i + 1,
-      numeral: RANK_NUMERAL[i],
+      numeral: RANK_NUMERAL[i] ?? String(i + 1),
       glyph: SUITS[suit].glyph,
       keywords,
       upright,
@@ -159,7 +159,7 @@ export const TAROT_DECK: TarotCard[] = buildDeck();
 function randomInt(max: number): number {
   const buf = new Uint32Array(1);
   crypto.getRandomValues(buf);
-  return buf[0] % max;
+  return (buf[0] ?? 0) % max;
 }
 
 export function drawCards(count: number, positions?: string[]): DrawnCard[] {
@@ -167,7 +167,9 @@ export function drawCards(count: number, positions?: string[]): DrawnCard[] {
   const deck = [...TAROT_DECK];
   for (let i = deck.length - 1; i > 0; i--) {
     const j = randomInt(i + 1);
-    [deck[i], deck[j]] = [deck[j], deck[i]];
+    const tmp = deck[i]!;
+    deck[i] = deck[j]!;
+    deck[j] = tmp;
   }
   return deck.slice(0, n).map((card, i) => ({
     ...card,
@@ -184,7 +186,7 @@ export function cardForSeed(seed: string): DrawnCard {
     h = Math.imul(h, 16777619);
   }
   const idx = Math.abs(h) % TAROT_DECK.length;
-  return { ...TAROT_DECK[idx], isReversed: Math.abs(h >> 8) % 5 === 0 };
+  return { ...TAROT_DECK[idx]!, isReversed: Math.abs(h >> 8) % 5 === 0 };
 }
 
 export interface Spread {

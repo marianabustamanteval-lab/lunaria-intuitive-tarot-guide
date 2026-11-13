@@ -94,7 +94,7 @@ export function ChatWindow({
 }: {
   thread: Thread;
   initialMessages: UIMessage[];
-  initialPrompt?: string;
+  initialPrompt?: string | undefined;
 }) {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
@@ -205,7 +205,7 @@ export function ChatWindow({
   }
 
   const lastAssistantIsEmpty =
-    messages.length > 0 && messages[messages.length - 1].role === "user" && status === "submitted";
+    messages.length > 0 && messages[messages.length - 1]?.role === "user" && status === "submitted";
 
   return (
     <div className="flex h-dvh flex-col">

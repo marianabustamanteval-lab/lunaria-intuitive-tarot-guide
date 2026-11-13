@@ -10,7 +10,7 @@ import {
 } from "ai";
 import { z } from "zod";
 
-import type { Database } from "@/integrations/supabase/types";
+import type { Database, Json } from "@/integrations/supabase/types";
 import { isModeId, type ModeId } from "./modes";
 import { buildSystemPrompt } from "./lunaria-prompt";
 import { getMoonPhase } from "./moon";
@@ -69,9 +69,9 @@ function friendlyError(error: unknown): string {
 }
 
 export async function handleChat(request: Request): Promise<Response> {
-  const SUPABASE_URL = process.env.SUPABASE_URL;
-  const SUPABASE_KEY = process.env.SUPABASE_PUBLISHABLE_KEY;
-  const LOVABLE_API_KEY = process.env.LOVABLE_API_KEY;
+  const SUPABASE_URL = process.env["SUPABASE_URL"];
+  const SUPABASE_KEY = process.env["SUPABASE_PUBLISHABLE_KEY"];
+  const LOVABLE_API_KEY = process.env["LOVABLE_API_KEY"];
   if (!SUPABASE_URL || !SUPABASE_KEY || !LOVABLE_API_KEY) {
     return json(500, "El servidor no está configurado correctamente.");
   }
@@ -117,14 +117,14 @@ export async function handleChat(request: Request): Promise<Response> {
 
   // --- Persist latest user message + thread metadata
   const last = messages[messages.length - 1];
-  if (last.role === "user") {
+  if (last && last.role === "user") {
     const { error: upsertError } = await supabase.from("messages").upsert(
       {
         thread_id: threadId,
         user_id: userId,
         message_id: last.id,
         role: "user",
-        parts: last.parts as unknown as Database["public"]["Tables"]["messages"]["Insert"]["parts"],
+        parts: last.parts as unknown as Json,
       },
       { onConflict: "thread_id,message_id" },
     );
@@ -248,7 +248,7 @@ export async function handleChat(request: Request): Promise<Response> {
             user_id: userId,
             message_id: responseMessage.id,
             role: "assistant",
-            parts: responseMessage.parts as unknown as Database["public"]["Tables"]["messages"]["Insert"]["parts"],
+            parts: responseMessage.parts as unknown as Json,
           },
           { onConflict: "thread_id,message_id" },
         );
