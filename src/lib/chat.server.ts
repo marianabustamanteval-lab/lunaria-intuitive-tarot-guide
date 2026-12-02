@@ -79,7 +79,8 @@ export async function handleChat(request: Request): Promise<Response> {
   // --- Auth
   const authHeader = request.headers.get("authorization") ?? "";
   const token = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : "";
-  if (!token || token.split(".").length !== 3) return json(401, "Inicia sesión para hablar con LUNARIA.");
+  if (!token || token.split(".").length !== 3)
+    return json(401, "Inicia sesión para hablar con LUNARIA.");
 
   const supabase = createClient<Database>(SUPABASE_URL, SUPABASE_KEY, {
     global: { fetch: supabaseFetch(SUPABASE_KEY), headers: { Authorization: `Bearer ${token}` } },
@@ -112,7 +113,11 @@ export async function handleChat(request: Request): Promise<Response> {
   }
   if (!thread) return json(404, "Esta conversación no existe.");
 
-  const { data: profile } = await supabase.from("profiles").select("*").eq("id", userId).maybeSingle();
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("*")
+    .eq("id", userId)
+    .maybeSingle();
   const memoryOn = profile?.memory_enabled !== false;
 
   // --- Persist latest user message + thread metadata
@@ -124,7 +129,7 @@ export async function handleChat(request: Request): Promise<Response> {
         user_id: userId,
         message_id: last.id,
         role: "user",
-        parts: last.parts as unknown as Json,
+        parts: last.parts as unknown as Json[],
       },
       { onConflict: "thread_id,message_id" },
     );
@@ -137,7 +142,10 @@ export async function handleChat(request: Request): Promise<Response> {
       const t = textOf(last);
       if (t) update.title = t.length > 60 ? `${t.slice(0, 57)}…` : t;
     }
-    const { error: threadUpdateError } = await supabase.from("threads").update(update).eq("id", threadId);
+    const { error: threadUpdateError } = await supabase
+      .from("threads")
+      .update(update)
+      .eq("id", threadId);
     if (threadUpdateError) console.error("thread update failed", threadUpdateError);
   }
 
@@ -151,7 +159,9 @@ export async function handleChat(request: Request): Promise<Response> {
         posiciones: z
           .array(z.string())
           .nullable()
-          .describe("Nombre de cada posición de la tirada, p. ej. ['Pasado','Presente','Tendencia']"),
+          .describe(
+            "Nombre de cada posición de la tirada, p. ej. ['Pasado','Presente','Tendencia']",
+          ),
         pregunta: z.string().nullable().describe("La pregunta o tema de la lectura"),
       }),
       execute: async ({ cantidad, posiciones, pregunta }) => {
@@ -178,7 +188,11 @@ export async function handleChat(request: Request): Promise<Response> {
             description:
               "Guarda un recuerdo breve y duradero sobre la persona para futuras conversaciones (solo si ella permite la memoria).",
             inputSchema: z.object({
-              recuerdo: z.string().describe("Frase breve en tercera persona, p. ej. 'Está preparando una mudanza a Madrid'."),
+              recuerdo: z
+                .string()
+                .describe(
+                  "Frase breve en tercera persona, p. ej. 'Está preparando una mudanza a Madrid'.",
+                ),
             }),
             execute: async ({ recuerdo }) => {
               const clean = recuerdo.replace(/\s+/g, " ").trim().slice(0, 240);
@@ -186,7 +200,10 @@ export async function handleChat(request: Request): Promise<Response> {
               const lines = current ? current.split("\n") : [];
               if (!lines.some((l) => l.replace(/^- /, "") === clean)) lines.push(`- ${clean}`);
               const next = lines.slice(-40).join("\n");
-              const { error } = await supabase.from("profiles").update({ memory_notes: next }).eq("id", userId);
+              const { error } = await supabase
+                .from("profiles")
+                .update({ memory_notes: next })
+                .eq("id", userId);
               if (error) {
                 console.error("memory save failed", error);
                 return { guardado: false };
@@ -202,7 +219,12 @@ export async function handleChat(request: Request): Promise<Response> {
   const instructions = buildSystemPrompt({
     mode,
     profile,
-    today: now.toLocaleDateString("es-ES", { weekday: "long", year: "numeric", month: "long", day: "numeric" }),
+    today: now.toLocaleDateString("es-ES", {
+      weekday: "long",
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    }),
     moonPhase: getMoonPhase(now).name,
   });
 
@@ -248,7 +270,7 @@ export async function handleChat(request: Request): Promise<Response> {
             user_id: userId,
             message_id: responseMessage.id,
             role: "assistant",
-            parts: responseMessage.parts as unknown as Json,
+            parts: responseMessage.parts as unknown as Json[],
           },
           { onConflict: "thread_id,message_id" },
         );

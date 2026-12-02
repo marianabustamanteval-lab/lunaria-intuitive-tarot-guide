@@ -13,11 +13,15 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as AuthenticatedAstrologiaRouteImport } from './routes/_authenticated/astrologia'
 import { Route as AuthenticatedExplorarRouteImport } from './routes/_authenticated/explorar'
 import { Route as AuthenticatedFavoritosRouteImport } from './routes/_authenticated/favoritos'
 import { Route as AuthenticatedInicioRouteImport } from './routes/_authenticated/inicio'
+import { Route as AuthenticatedIntuicionRouteImport } from './routes/_authenticated/intuicion'
 import { Route as AuthenticatedLunaRouteImport } from './routes/_authenticated/luna'
 import { Route as AuthenticatedManifestacionRouteImport } from './routes/_authenticated/manifestacion'
+import { Route as AuthenticatedNumerologiaRouteImport } from './routes/_authenticated/numerologia'
+import { Route as AuthenticatedPerfilRouteImport } from './routes/_authenticated/perfil'
 import { Route as AuthenticatedSuenosRouteImport } from './routes/_authenticated/suenos'
 import { Route as AuthenticatedTarotRouteImport } from './routes/_authenticated/tarot'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
@@ -45,6 +49,11 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
   path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAstrologiaRoute = AuthenticatedAstrologiaRouteImport.update({
+  id: '/astrologia',
+  path: '/astrologia',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedExplorarRoute = AuthenticatedExplorarRouteImport.update({
   id: '/explorar',
   path: '/explorar',
@@ -60,6 +69,11 @@ const AuthenticatedInicioRoute = AuthenticatedInicioRouteImport.update({
   path: '/inicio',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedIntuicionRoute = AuthenticatedIntuicionRouteImport.update({
+  id: '/intuicion',
+  path: '/intuicion',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedLunaRoute = AuthenticatedLunaRouteImport.update({
   id: '/luna',
   path: '/luna',
@@ -71,6 +85,17 @@ const AuthenticatedManifestacionRoute =
     path: '/manifestacion',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedNumerologiaRoute =
+  AuthenticatedNumerologiaRouteImport.update({
+    id: '/numerologia',
+    path: '/numerologia',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedPerfilRoute = AuthenticatedPerfilRouteImport.update({
+  id: '/perfil',
+  path: '/perfil',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedSuenosRoute = AuthenticatedSuenosRouteImport.update({
   id: '/suenos',
   path: '/suenos',
@@ -114,11 +139,15 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/astrologia': typeof AuthenticatedAstrologiaRoute
   '/explorar': typeof AuthenticatedExplorarRoute
   '/favoritos': typeof AuthenticatedFavoritosRoute
   '/inicio': typeof AuthenticatedInicioRoute
+  '/intuicion': typeof AuthenticatedIntuicionRoute
   '/luna': typeof AuthenticatedLunaRoute
   '/manifestacion': typeof AuthenticatedManifestacionRoute
+  '/numerologia': typeof AuthenticatedNumerologiaRoute
+  '/perfil': typeof AuthenticatedPerfilRoute
   '/suenos': typeof AuthenticatedSuenosRoute
   '/tarot': typeof AuthenticatedTarotRoute
   '/api/chat': typeof ApiChatRoute
@@ -131,11 +160,15 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/astrologia': typeof AuthenticatedAstrologiaRoute
   '/explorar': typeof AuthenticatedExplorarRoute
   '/favoritos': typeof AuthenticatedFavoritosRoute
   '/inicio': typeof AuthenticatedInicioRoute
+  '/intuicion': typeof AuthenticatedIntuicionRoute
   '/luna': typeof AuthenticatedLunaRoute
   '/manifestacion': typeof AuthenticatedManifestacionRoute
+  '/numerologia': typeof AuthenticatedNumerologiaRoute
+  '/perfil': typeof AuthenticatedPerfilRoute
   '/suenos': typeof AuthenticatedSuenosRoute
   '/tarot': typeof AuthenticatedTarotRoute
   '/api/chat': typeof ApiChatRoute
@@ -150,11 +183,15 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/_authenticated/astrologia': typeof AuthenticatedAstrologiaRoute
   '/_authenticated/explorar': typeof AuthenticatedExplorarRoute
   '/_authenticated/favoritos': typeof AuthenticatedFavoritosRoute
   '/_authenticated/inicio': typeof AuthenticatedInicioRoute
+  '/_authenticated/intuicion': typeof AuthenticatedIntuicionRoute
   '/_authenticated/luna': typeof AuthenticatedLunaRoute
   '/_authenticated/manifestacion': typeof AuthenticatedManifestacionRoute
+  '/_authenticated/numerologia': typeof AuthenticatedNumerologiaRoute
+  '/_authenticated/perfil': typeof AuthenticatedPerfilRoute
   '/_authenticated/suenos': typeof AuthenticatedSuenosRoute
   '/_authenticated/tarot': typeof AuthenticatedTarotRoute
   '/api/chat': typeof ApiChatRoute
@@ -169,11 +206,15 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/reset-password'
+    | '/astrologia'
     | '/explorar'
     | '/favoritos'
     | '/inicio'
+    | '/intuicion'
     | '/luna'
     | '/manifestacion'
+    | '/numerologia'
+    | '/perfil'
     | '/suenos'
     | '/tarot'
     | '/api/chat'
@@ -186,11 +227,15 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/reset-password'
+    | '/astrologia'
     | '/explorar'
     | '/favoritos'
     | '/inicio'
+    | '/intuicion'
     | '/luna'
     | '/manifestacion'
+    | '/numerologia'
+    | '/perfil'
     | '/suenos'
     | '/tarot'
     | '/api/chat'
@@ -204,11 +249,15 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/auth'
     | '/reset-password'
+    | '/_authenticated/astrologia'
     | '/_authenticated/explorar'
     | '/_authenticated/favoritos'
     | '/_authenticated/inicio'
+    | '/_authenticated/intuicion'
     | '/_authenticated/luna'
     | '/_authenticated/manifestacion'
+    | '/_authenticated/numerologia'
+    | '/_authenticated/perfil'
     | '/_authenticated/suenos'
     | '/_authenticated/tarot'
     | '/api/chat'
@@ -256,6 +305,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/astrologia': {
+      id: '/_authenticated/astrologia'
+      path: '/astrologia'
+      fullPath: '/astrologia'
+      preLoaderRoute: typeof AuthenticatedAstrologiaRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/explorar': {
       id: '/_authenticated/explorar'
       path: '/explorar'
@@ -277,6 +333,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedInicioRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/intuicion': {
+      id: '/_authenticated/intuicion'
+      path: '/intuicion'
+      fullPath: '/intuicion'
+      preLoaderRoute: typeof AuthenticatedIntuicionRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/luna': {
       id: '/_authenticated/luna'
       path: '/luna'
@@ -289,6 +352,20 @@ declare module '@tanstack/react-router' {
       path: '/manifestacion'
       fullPath: '/manifestacion'
       preLoaderRoute: typeof AuthenticatedManifestacionRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/numerologia': {
+      id: '/_authenticated/numerologia'
+      path: '/numerologia'
+      fullPath: '/numerologia'
+      preLoaderRoute: typeof AuthenticatedNumerologiaRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/perfil': {
+      id: '/_authenticated/perfil'
+      path: '/perfil'
+      fullPath: '/perfil'
+      preLoaderRoute: typeof AuthenticatedPerfilRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/suenos': {
@@ -344,11 +421,15 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAstrologiaRoute: typeof AuthenticatedAstrologiaRoute
   AuthenticatedExplorarRoute: typeof AuthenticatedExplorarRoute
   AuthenticatedFavoritosRoute: typeof AuthenticatedFavoritosRoute
   AuthenticatedInicioRoute: typeof AuthenticatedInicioRoute
+  AuthenticatedIntuicionRoute: typeof AuthenticatedIntuicionRoute
   AuthenticatedLunaRoute: typeof AuthenticatedLunaRoute
   AuthenticatedManifestacionRoute: typeof AuthenticatedManifestacionRoute
+  AuthenticatedNumerologiaRoute: typeof AuthenticatedNumerologiaRoute
+  AuthenticatedPerfilRoute: typeof AuthenticatedPerfilRoute
   AuthenticatedSuenosRoute: typeof AuthenticatedSuenosRoute
   AuthenticatedTarotRoute: typeof AuthenticatedTarotRoute
   AuthenticatedBibliotecaSlugRoute: typeof AuthenticatedBibliotecaSlugRoute
@@ -358,11 +439,15 @@ interface AuthenticatedRouteRouteChildren {
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAstrologiaRoute: AuthenticatedAstrologiaRoute,
   AuthenticatedExplorarRoute: AuthenticatedExplorarRoute,
   AuthenticatedFavoritosRoute: AuthenticatedFavoritosRoute,
   AuthenticatedInicioRoute: AuthenticatedInicioRoute,
+  AuthenticatedIntuicionRoute: AuthenticatedIntuicionRoute,
   AuthenticatedLunaRoute: AuthenticatedLunaRoute,
   AuthenticatedManifestacionRoute: AuthenticatedManifestacionRoute,
+  AuthenticatedNumerologiaRoute: AuthenticatedNumerologiaRoute,
+  AuthenticatedPerfilRoute: AuthenticatedPerfilRoute,
   AuthenticatedSuenosRoute: AuthenticatedSuenosRoute,
   AuthenticatedTarotRoute: AuthenticatedTarotRoute,
   AuthenticatedBibliotecaSlugRoute: AuthenticatedBibliotecaSlugRoute,

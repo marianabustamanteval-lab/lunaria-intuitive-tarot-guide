@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application conventions
+- Keep tool sections as authenticated leaf routes and share metadata through `pageHead`; every navigation target must exist.
+- Register the PWA only through `src/lib/pwa.ts`; previews must never install workers, and account/API data must not be cached.
+- Generate the production worker with VitePWA into `dist/client`, with no navigation fallback and public-only NetworkFirst navigation.

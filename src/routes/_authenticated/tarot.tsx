@@ -13,16 +13,30 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { addFavorite } from "@/lib/queries";
-import { SPREADS, SUITS, TAROT_DECK, TOPICS, drawCards, type DrawnCard, type TarotCard } from "@/lib/tarot";
+import {
+  SPREADS,
+  SUITS,
+  TAROT_DECK,
+  TOPICS,
+  drawCards,
+  type DrawnCard,
+  type TarotCard,
+} from "@/lib/tarot";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/tarot")({
   head: () => ({
     meta: [
       { title: "Tarot — LUNARIA" },
-      { name: "description", content: "Lecturas de tarot interactivas y los 78 arcanos explicados." },
+      {
+        name: "description",
+        content: "Lecturas de tarot interactivas y los 78 arcanos explicados.",
+      },
       { property: "og:title", content: "Tarot — LUNARIA" },
-      { property: "og:description", content: "Lecturas de tarot interactivas y los 78 arcanos explicados." },
+      {
+        property: "og:description",
+        content: "Lecturas de tarot interactivas y los 78 arcanos explicados.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -44,7 +58,12 @@ function TarotPage() {
   const [filter, setFilter] = useState<"todos" | "mayor" | keyof typeof SUITS>("todos");
   const [selected, setSelected] = useState<TarotCard | null>(null);
 
-  const spread = SPREADS.find((s) => s.id === spreadId) ?? SPREADS[0]!;
+  const spread = SPREADS.find((s) => s.id === spreadId) ?? {
+    id: "una",
+    name: "Una carta",
+    description: "Un mensaje",
+    positions: ["Mensaje"],
+  };
   const allRevealed = revealed.length > 0 && revealed.every(Boolean);
 
   function shuffle() {
@@ -96,7 +115,8 @@ function TarotPage() {
   const deck = TAROT_DECK.filter((c) => {
     if (filter === "mayor" && c.arcana !== "mayor") return false;
     if (filter !== "todos" && filter !== "mayor" && c.suit !== filter) return false;
-    if (search && !`${c.name} ${c.keywords}`.toLowerCase().includes(search.toLowerCase())) return false;
+    if (search && !`${c.name} ${c.keywords}`.toLowerCase().includes(search.toLowerCase()))
+      return false;
     return true;
   });
 
@@ -157,7 +177,8 @@ function TarotPage() {
               className="glass min-h-20 rounded-2xl border-0 text-[15px]"
             />
             <p className="mt-2 text-xs text-muted-foreground">
-              Consejo: las preguntas abiertas («¿qué necesito saber…?») funcionan mejor que las de sí o no.
+              Consejo: las preguntas abiertas («¿qué necesito saber…?») funcionan mejor que las de
+              sí o no.
             </p>
           </div>
           <Button variant="hero" size="xl" className="w-full" onClick={shuffle}>
@@ -192,7 +213,11 @@ function TarotPage() {
           <div
             className={cn(
               "mx-auto mt-5 grid gap-3",
-              cards.length === 1 ? "max-w-40 grid-cols-1" : cards.length === 3 ? "max-w-md grid-cols-3" : "grid-cols-3 sm:grid-cols-5",
+              cards.length === 1
+                ? "max-w-40 grid-cols-1"
+                : cards.length === 3
+                  ? "max-w-md grid-cols-3"
+                  : "grid-cols-3 sm:grid-cols-5",
             )}
           >
             {cards.map((c, i) => (
@@ -203,7 +228,9 @@ function TarotPage() {
                   revealed={revealed[i] ?? false}
                   onReveal={() => setRevealed((r) => r.map((v, j) => (j === i ? true : v)))}
                 />
-                <span className="text-center text-[11px] font-medium text-muted-foreground">{c.position}</span>
+                <span className="text-center text-[11px] font-medium text-muted-foreground">
+                  {c.position}
+                </span>
               </div>
             ))}
           </div>
@@ -218,11 +245,19 @@ function TarotPage() {
                     {c.isReversed && <span className="ml-2 text-xs text-lavender">invertida</span>}
                   </p>
                   <p className="text-xs text-lavender">{c.keywords}</p>
-                  <p className="mt-2 text-sm text-muted-foreground">{c.isReversed ? c.reversed : c.upright}</p>
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    {c.isReversed ? c.reversed : c.upright}
+                  </p>
                 </div>
               ))}
               <div className="flex flex-col gap-2 pt-2 sm:flex-row">
-                <AskLunariaButton mode="tarotista" prompt={interpretPrompt} label="Interpretar con LUNARIA" variant="hero" className="flex-1" />
+                <AskLunariaButton
+                  mode="tarotista"
+                  prompt={interpretPrompt}
+                  label="Interpretar con LUNARIA"
+                  variant="hero"
+                  className="flex-1"
+                />
                 <Button variant="glass" size="lg" className="h-11" onClick={saveReading}>
                   <BookmarkPlus /> Guardar
                 </Button>
@@ -253,7 +288,10 @@ function TarotPage() {
               key={f}
               type="button"
               onClick={() => setFilter(f)}
-              className={cn("glass shrink-0 rounded-full px-4 py-1.5 text-sm capitalize", f === filter && "bg-primary text-primary-foreground")}
+              className={cn(
+                "glass shrink-0 rounded-full px-4 py-1.5 text-sm capitalize",
+                f === filter && "bg-primary text-primary-foreground",
+              )}
             >
               {f === "mayor" ? "Mayores" : f}
             </button>
@@ -261,7 +299,12 @@ function TarotPage() {
         </div>
         <div className="mt-4 grid grid-cols-4 gap-2.5 sm:grid-cols-6">
           {deck.map((c) => (
-            <button key={c.id} type="button" onClick={() => setSelected(c)} className="transition-transform active:scale-95">
+            <button
+              key={c.id}
+              type="button"
+              onClick={() => setSelected(c)}
+              className="transition-transform active:scale-95"
+            >
               <TarotCardFace card={c} />
             </button>
           ))}

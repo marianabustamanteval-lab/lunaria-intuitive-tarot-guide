@@ -23,11 +23,17 @@ export const DAILY_QUESTIONS = [
 ];
 
 export const CRYSTALS = [
-  { name: "Amatista", meaning: "Tradicionalmente asociada a la calma, la intuición y el descanso." },
+  {
+    name: "Amatista",
+    meaning: "Tradicionalmente asociada a la calma, la intuición y el descanso.",
+  },
   { name: "Cuarzo rosa", meaning: "Simboliza el amor propio, la ternura y la reconciliación." },
   { name: "Cuarzo cristal", meaning: "Considerado amplificador de intención y claridad." },
   { name: "Selenita", meaning: "Asociada a la luz lunar, la limpieza y la paz mental." },
-  { name: "Labradorita", meaning: "Simboliza la magia interior, la protección y la transformación." },
+  {
+    name: "Labradorita",
+    meaning: "Simboliza la magia interior, la protección y la transformación.",
+  },
   { name: "Piedra luna", meaning: "Vinculada a los ciclos, lo femenino y la intuición." },
   { name: "Obsidiana", meaning: "Asociada al trabajo con la sombra y la protección." },
   { name: "Citrino", meaning: "Simboliza la abundancia, la alegría y la confianza." },
@@ -55,7 +61,9 @@ export function daySeed(date = new Date()): number {
 
 export function pickDaily<T>(list: T[], date = new Date(), offset = 0): T {
   const seed = daySeed(date) + offset;
-  return list[((seed % list.length) + list.length) % list.length]!;
+  const item = list[((seed % list.length) + list.length) % list.length];
+  if (item === undefined) throw new Error("No hay contenido diario");
+  return item;
 }
 
 export function greetingFor(date = new Date()): string {

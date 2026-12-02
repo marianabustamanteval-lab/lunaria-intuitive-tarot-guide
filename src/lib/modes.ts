@@ -79,7 +79,9 @@ export const MODES: LunariaMode[] = [
 ];
 
 export function getMode(id: string | null | undefined): LunariaMode {
-  return MODES.find((m) => m.id === id) ?? MODES[0]!;
+  const mode = MODES.find((m) => m.id === id) ?? MODES[0];
+  if (!mode) throw new Error("No hay modos disponibles");
+  return mode;
 }
 
 export function isModeId(id: unknown): id is ModeId {
